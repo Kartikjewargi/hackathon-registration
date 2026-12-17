@@ -464,7 +464,7 @@ if (!$membersInsertResult['ok']) {
 
                         <div class="pass-detail">
                             <span class="pass-detail-label">Event Venue</span>
-                            <span class="pass-detail-value">Main Auditorium, Innovation Hub, Bengaluru</span>
+                            <span class="pass-detail-value">Main Auditorium, BIT College, Bangalore</span>
                         </div>
 
                         <div class="pass-detail">

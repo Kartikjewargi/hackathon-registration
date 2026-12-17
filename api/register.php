@@ -462,6 +462,16 @@ if (!$membersInsertResult['ok']) {
                             <span class="pass-detail-value"><?= $totalTeamMembers ?> / 4 Members</span>
                         </div>
 
+                        <div class="pass-detail">
+                            <span class="pass-detail-label">Event Venue</span>
+                            <span class="pass-detail-value">Main Auditorium, Innovation Hub, Bengaluru</span>
+                        </div>
+
+                        <div class="pass-detail">
+                            <span class="pass-detail-label">Event Date &amp; Check-In</span>
+                            <span class="pass-detail-value">20–21 Dec 2026 &bull; Reporting at 8:30 AM IST</span>
+                        </div>
+
                         <div class="pass-detail pass-detail-full">
                             <span class="pass-detail-label">GitHub Repository URL</span>
                             <span class="pass-detail-value">

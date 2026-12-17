@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeSprint 2026 – Team Registration</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="/script.js" defer></script>
+</head>
+<body>
+    <!-- Top Navigation -->
+    <nav class="navbar" aria-label="Primary Navigation">
+        <div class="nav-inner">
+            <a href="/index.html" class="nav-brand">
+                <div class="brand-mark" aria-hidden="true">CS</div>
+                <span class="brand-name nav-brand-text">CodeSprint <strong>2026</strong></span>
+            </a>
+            <div class="nav-links">
+                <a href="/index.html" class="nav-link">&larr; Back to Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-wrapper">
+        <!-- Header Section -->
+        <header class="site-header">
+            <div class="header-top">
+                <div class="brand">
+                    <div class="brand-mark" aria-hidden="true">CS</div>
+                    <span class="brand-name">CodeSprint <strong>2026</strong></span>
+                </div>
+                <span class="event-badge">24-Hour National Hackathon</span>
+            </div>
+
+            <div class="header-content">
+                <h1>CodeSprint 2026 Registration</h1>
+                <p class="subtitle">Build. Innovate. Collaborate. Turn your ideas into reality.</p>
+            </div>
+
+            <div class="info-strip" aria-label="Registration Information">
+                <div class="info-item">
+                    <span class="info-label">Format</span>
+                    <span class="info-value">24-Hour National Sprint</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Team Size</span>
+                    <span class="info-value">1 to 4 Members</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Tracks</span>
+                    <span class="info-value">4 Innovation Domains</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Admission</span>
+                    <span class="info-value">Instant Official Event Pass</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Registration Form -->
+        <main class="main-content">
+            <form id="registrationForm" action="/api/register.php" method="POST" novalidate>
+
+                <!-- Card 1: Team Information -->
+                <section class="card" aria-labelledby="team-info-heading">
+                    <div class="card-header">
+                        <div class="section-heading-row">
+                            <span class="step-pill">01</span>
+                            <div>
+                                <h2 id="team-info-heading">Team Information</h2>
+                                <p class="card-desc">Provide your team identity, chosen track, repository, and project abstract.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="team_name">Team Name <span class="required">*</span></label>
+                            <input
+                                type="text"
+                                id="team_name"
+                                name="team_name"
+                                placeholder="e.g., Quantum Coders"
+                                maxlength="100"
+                                required
+                            >
+                            <span class="error-message" id="error_team_name" role="alert"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="college_name">College / Institution Name <span class="required">*</span></label>
+                            <input
+                                type="text"
+                                id="college_name"
+                                name="college_name"
+                                placeholder="e.g., National Institute of Technology"
+                                maxlength="150"
+                                required
+                            >
+                            <span class="error-message" id="error_college_name" role="alert"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="hackathon_track">Hackathon Track <span class="required">*</span></label>
+                            <select id="hackathon_track" name="hackathon_track" required>
+                                <option value="">Select a track</option>
+                                <option value="AI & Machine Learning">AI &amp; Machine Learning</option>
+                                <option value="Web & Cloud Engineering">Web &amp; Cloud Engineering</option>
+                                <option value="Cybersecurity & Privacy">Cybersecurity &amp; Privacy</option>
+                                <option value="Open Innovation">Open Innovation</option>
+                            </select>
+                            <span class="error-message" id="error_hackathon_track" role="alert"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="github_url">GitHub Repository URL <span class="required">*</span></label>
+                            <input
+                                type="url"
+                                id="github_url"
+                                name="github_url"
+                                placeholder="https://github.com/username/repository"
+                                maxlength="255"
+                                required
+                            >
+                            <span class="field-hint">Must start with https://github.com/</span>
+                            <span class="error-message" id="error_github_url" role="alert"></span>
+                        </div>
+
+                        <div class="form-group form-group-full">
+                            <div class="label-row">
+                                <label for="project_abstract">Project Idea / Abstract <span class="required">*</span></label>
+                                <span class="char-counter" id="abstractCounter">0 / 250 characters</span>
+                            </div>
+                            <textarea
+                                id="project_abstract"
+                                name="project_abstract"
+                                rows="4"
+                                maxlength="250"
+                                placeholder="Briefly describe the problem your team is solving and your proposed solution (max 250 characters)..."
+                                required
+                            ></textarea>
+                            <span class="error-message" id="error_project_abstract" role="alert"></span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Card 2: Team Leader Information -->
+                <section class="card" aria-labelledby="leader-info-heading">
+                    <div class="card-header">
+                        <div class="section-heading-row">
+                            <span class="step-pill">02</span>
+                            <div>
+                                <h2 id="leader-info-heading">Team Leader Information</h2>
+                                <p class="card-desc">The team leader is automatically counted as Member 1 and serves as the primary contact.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-grid form-grid-three">
+                        <div class="form-group">
+                            <label for="leader_name">Full Name <span class="required">*</span></label>
+                            <input
+                                type="text"
+                                id="leader_name"
+                                name="leader_name"
+                                placeholder="e.g., Aarav Sharma"
+                                maxlength="100"
+                                required
+                            >
+                            <span class="error-message" id="error_leader_name" role="alert"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="leader_email">Email Address <span class="required">*</span></label>
+                            <input
+                                type="email"
+                                id="leader_email"
+                                name="leader_email"
+                                placeholder="e.g., aarav@college.edu"
+                                maxlength="150"
+                                required
+                            >
+                            <span class="error-message" id="error_leader_email" role="alert"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="leader_phone">Phone Number <span class="required">*</span></label>
+                            <input
+                                type="tel"
+                                id="leader_phone"
+                                name="leader_phone"
+                                placeholder="10-digit mobile number"
+                                inputmode="numeric"
+                                maxlength="10"
+                                required
+                            >
+                            <span class="field-hint">Exactly 10 digits, numbers only</span>
+                            <span class="error-message" id="error_leader_phone" role="alert"></span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Card 3: Team Members (Dynamic) -->
+                <section class="card" aria-labelledby="team-members-heading">
+                    <div class="card-header card-header-inline">
+                        <div class="section-heading-row">
+                            <span class="step-pill">03</span>
+                            <div>
+                                <h2 id="team-members-heading">Team Members</h2>
+                                <p class="card-desc">Add up to 3 additional teammates (maximum 4 members including the team leader).</p>
+                            </div>
+                        </div>
+                        <div class="team-size-badge" id="teamSizeBadge" aria-live="polite">Team Size: 1 / 4</div>
+                    </div>
+
+                    <div id="teammatesContainer" class="teammates-list"></div>
+
+                    <div class="add-teammate-bar">
+                        <button type="button" id="addTeammateBtn" class="btn btn-secondary">
+                            + Add Teammate
+                        </button>
+                        <span class="teammate-limit-note" id="teammateLimitNote">You can add up to 3 more teammates.</span>
+                    </div>
+                </section>
+
+                <!-- Form Submission -->
+                <div class="submit-section">
+                    <button type="submit" id="submitBtn" class="btn btn-primary btn-lg">
+                        Submit &amp; Generate Event Pass
+                    </button>
+                </div>
+            </form>
+        </main>
+
+        <footer class="site-footer">
+            <p>&copy; 2026 CodeSprint National Hackathon. All fields marked with <span class="required">*</span> are mandatory.</p>
+        </footer>
+    </div>
+</body>
+</html>

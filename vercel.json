@@ -20,5 +20,14 @@
       "src": "script.js",
       "use": "@vercel/static"
     }
+  ],
+  "routes": [
+    { "src": "/api/register.php", "dest": "/api/register.php" },
+    { "src": "/register.html", "dest": "/register.html" },
+    { "src": "/register", "dest": "/register.html" },
+    { "src": "/style.css", "dest": "/style.css" },
+    { "src": "/script.js", "dest": "/script.js" },
+    { "src": "/", "dest": "/index.html" },
+    { "src": "/index.html", "dest": "/index.html" }
   ]
 }
